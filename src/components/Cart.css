@@ -1,0 +1,18 @@
+.btn1{
+    height: 40px;
+    width: 120px;
+    background-color: red;
+    color: yellow;
+    font-size: large;
+    font-weight: bolder;
+    border-radius: 15px;
+}
+.btn2{
+    height: 40px;
+    width: 200px;
+    background-color: yellow;
+    color: maroon;
+    font-size: large;
+    font-weight: bolder;
+    border-radius: 15px;
+}

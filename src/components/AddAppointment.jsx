@@ -1,55 +1,68 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AppointmentService from "../services/AppointmentService";
 
-function AddAppointment(){
+function AddAppointment() {
 
-    const[data,setData]=useState({
+    const navigate = useNavigate();
 
-        appointmentDate:"",
-        timeSlot:"",
-        reason:"",
-        status:"BOOKED",
-        paymentStatus:"PENDING",
+    const [data, setData] = useState({
 
-        user:{
-            id:1
+        appointmentDate: "",
+        timeSlot: "",
+        reason: "",
+        status: "BOOKED",
+        paymentStatus: "PENDING",
+
+        user: {
+            id: 1
         },
 
-        doctor:{
-            id:1
+        doctor: {
+            id: 1
         }
 
     });
 
-    const changeData=(e)=>{
+    const changeData = (e) => {
 
         setData({
 
             ...data,
 
-            [e.target.name]:e.target.value
+            [e.target.name]: e.target.value
 
         });
 
     };
 
-    const saveAppointment=()=>{
+    const saveAppointment = () => {
 
         AppointmentService.addAppointment(data)
-        .then(()=>{
 
-            alert("Appointment Booked Successfully");
+            .then((res) => {
 
-        })
-        .catch((err)=>{
+                alert("Appointment Booked Successfully");
 
-            console.log(err);
+                navigate("/appointment-success", {
 
-        });
+                    state: res.data
+
+                });
+
+            })
+
+            .catch((err) => {
+
+                console.log(err);
+
+                alert("Failed to Book Appointment");
+
+            });
 
     };
 
-    return(
+    return (
 
         <div className="container">
 
@@ -62,9 +75,10 @@ function AddAppointment(){
                     <label>Appointment Date</label>
 
                     <input
-                    type="date"
-                    name="appointmentDate"
-                    onChange={changeData}
+                        type="date"
+                        name="appointmentDate"
+                        value={data.appointmentDate}
+                        onChange={changeData}
                     />
 
                 </div>
@@ -74,10 +88,11 @@ function AddAppointment(){
                     <label>Time Slot</label>
 
                     <input
-                    type="text"
-                    name="timeSlot"
-                    placeholder="10:00 AM"
-                    onChange={changeData}
+                        type="text"
+                        name="timeSlot"
+                        placeholder="10:00 AM"
+                        value={data.timeSlot}
+                        onChange={changeData}
                     />
 
                 </div>
@@ -87,17 +102,19 @@ function AddAppointment(){
                     <label>Reason</label>
 
                     <input
-                    type="text"
-                    name="reason"
-                    placeholder="Enter Reason"
-                    onChange={changeData}
+                        type="text"
+                        name="reason"
+                        placeholder="Enter Reason"
+                        value={data.reason}
+                        onChange={changeData}
                     />
 
                 </div>
 
                 <button
-                className="btn"
-                onClick={saveAppointment}>
+                    className="btn"
+                    onClick={saveAppointment}
+                >
 
                     Book Appointment
 

@@ -127,3 +127,24 @@
     }
 
 }
+.login-option{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:40px;
+
+    margin:20px 0;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+}
+
+.login-option input{
+
+    margin-right:8px;
+
+}

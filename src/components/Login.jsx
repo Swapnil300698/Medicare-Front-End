@@ -4,21 +4,19 @@ import { useNavigate } from "react-router-dom";
 import "./Login.css";
 
 function Login() {
-
     const navigate = useNavigate();
-
-    const [user, setUser] = useState({
-
+    const [loginType, setLoginType] = useState("user");
+    const [data, setData] = useState({
         email: "",
+        name: "",
         password: ""
-
     });
 
     const handleChange = (e) => {
 
-        setUser({
+        setData({
 
-            ...user,
+            ...data,
 
             [e.target.name]: e.target.value
 
@@ -28,13 +26,20 @@ function Login() {
 
     const login = () => {
 
-        axios.post("http://localhost:8080/api/users/login", user)
+        if (loginType === "user") {
 
-            .then((response) => {
+            axios.post("http://localhost:8080/api/users/login", {
 
-                localStorage.setItem("user", JSON.stringify(response.data));
+                email: data.email,
+                password: data.password
 
-                alert("Login Successful");
+            })
+
+            .then((res) => {
+
+                localStorage.setItem("user", JSON.stringify(res.data));
+
+                alert("User Login Successful");
 
                 navigate("/");
 
@@ -42,9 +47,38 @@ function Login() {
 
             .catch(() => {
 
-                alert("Invalid Email or Password");
+                alert("Invalid User Credentials");
 
             });
+
+        }
+
+        else {
+
+            axios.post("http://localhost:8080/api/patients/login", {
+
+                name: data.name,
+                password: data.password
+
+            })
+
+            .then((res) => {
+
+                localStorage.setItem("patient", JSON.stringify(res.data));
+
+                alert("Patient Login Successful");
+
+                navigate("/");
+
+            })
+
+            .catch(() => {
+
+                alert("Invalid Patient Credentials");
+
+            });
+
+        }
 
     };
 
@@ -56,26 +90,96 @@ function Login() {
 
                 <h1>Medicare Login</h1>
 
-                <p>
+                <p>Select Login Type</p>
 
-                    Welcome Back! Login to continue.
+                <div className="login-option">
 
-                </p>
+                    <label>
+
+                        <input
+
+                            type="radio"
+
+                            value="user"
+
+                            checked={loginType === "user"}
+
+                            onChange={(e) => setLoginType(e.target.value)}
+
+                        />
+
+                        User
+
+                    </label>
+
+                    <label>
+
+                        <input
+
+                            type="radio"
+
+                            value="patient"
+
+                            checked={loginType === "patient"}
+
+                            onChange={(e) => setLoginType(e.target.value)}
+
+                        />
+
+                        Patient
+
+                    </label>
+
+                </div>
+
+                {
+
+                    loginType === "user" ?
+
+                    <input
+
+                        type="email"
+
+                        name="email"
+
+                        placeholder="Enter Email"
+
+                        value={data.email}
+
+                        onChange={handleChange}
+
+                    />
+
+                    :
+
+                    <input
+
+                        type="text"
+
+                        name="name"
+
+                        placeholder="Enter Patient Name"
+
+                        value={data.name}
+
+                        onChange={handleChange}
+
+                    />
+
+                }
 
                 <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter Email"
-                    value={user.email}
-                    onChange={handleChange}
-                />
 
-                <input
                     type="password"
+
                     name="password"
+
                     placeholder="Enter Password"
-                    value={user.password}
+
+                    value={data.password}
+
                     onChange={handleChange}
+
                 />
 
                 <button onClick={login}>

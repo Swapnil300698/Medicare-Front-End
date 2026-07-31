@@ -1,10 +1,16 @@
 import axios from "axios";
 
-const API="http://localhost:8080/api/appointments";
+const API = "http://localhost:8080/api/appointments";
 
-class AppointmentService{
+class AppointmentService {
 
-    getMyAppointments(id){
+    addAppointment(data) {
+
+        return axios.post(API, data);
+
+    }
+
+    getMyAppointments(id) {
 
         return axios.get(`${API}/user/${id}`);
 

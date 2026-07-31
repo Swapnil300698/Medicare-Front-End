@@ -10,7 +10,9 @@ import AddAppointment from "./components/AddAppointment";
 import MedicineList from "./components/MedicineList";
 import Login from "./components/Login";
 import MyAppointment from "./components/MyAppointment";
-
+import OrderSuccess from "./components/OrderSuccess";
+import Cart from "./components/Cart";
+import AppointmentSuccess from "./components/AppointmentSuccess";
 
 function App() {
 
@@ -43,8 +45,11 @@ function App() {
              <Route path="/login" element={<Login />} />
              <Route path="/home" element={<Home />} />
              <Route path="/myappointments" element={<MyAppointment/>}/>
-
+             <Route path="/ordersuccess" element={<OrderSuccess/>}/>
+             <Route path="/cart" element={<Cart/>} />
+            <Route path="/appointment-success" element={<AppointmentSuccess/>}/>
             </Routes>
+            
 
         </BrowserRouter>
 
